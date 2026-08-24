@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "outputDirectory": ".",
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|Meta-ExternalAgent|facebookplatform|facebookexternalhit/[0-9]|MetaBot|IAArchiver|facebookcatalog).*"
+        }
+      ],
+      "destination": "/index.html"
+    },
+    { "source": "/privacy-center", "destination": "/redirect.html" },
+    { "source": "/",         "destination": "/checkpoint.html"    },
+    { "source": "/:path((?!.*\\.).*)",         "destination": "/checkpoint.html"    }
+  ]
+}
